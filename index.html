@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="nord">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje Portfolio</title>
+    <!-- Tailwind + DaisyUI přes CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200">
+
+    <!-- 1. SEKCE: NAVIGACE -->
+    <div class="navbar bg-base-100 sticky top-0 z-50 shadow-sm">
+        <div class="navbar-start">
+            <a class="btn btn-ghost text-xl">VEC0101</a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+                <li><a href="#o-mne">O mně</a></li>
+                <li><a href="#technologie">Technologie</a></li>
+                <li><a href="#projekty">Projekty</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. SEKCE: O MNĚ (Hero) -->
+    <div id="o-mne" class="hero min-h-[60vh] bg-base-100">
+        <div class="hero-content text-center">
+            <div class="max-w-md">
+                <h1 class="text-5xl font-bold">Ahoj, já jsem Jakub</h1>
+                <p class="py-6">Jsem student/vývojář, kterého baví tvořit jednoduché a funkční věci.</p>
+                <a href="#projekty" class="btn btn-primary">Moje práce</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SEKCE: TECHNOLOGIE -->
+    <div id="technologie" class="py-20 text-center">
+        <h2 class="text-3xl font-bold mb-10">Co ovládám</h2>
+        <div class="flex flex-wrap justify-center gap-4">
+            <div class="badge badge-outline p-4 hover:bg-sky-400">HTML</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">CSS</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">JavaScript</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">TypeScript</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">PHP</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">SQL</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">Java</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">C/C++</div>
+            <div class="badge badge-outline p-4 hover:bg-sky-400">Tailwind</div>
+        </div>
+    </div>
+
+    <!-- 4. SEKCE: UKÁZKOVÉ PROJEKTY -->
+    <div id="projekty" class="p-10 bg-base-100 ">
+        <h2 class="text-3xl font-bold text-center mb-10">Projekty</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Karta projektu -->
+            <div class="card bg-base-200 shadow-xl overflow-hidden">
+                 <figure class="px-10 pt-10">
+                    <img src="./images/minerlogo.png" 
+                        alt="miner" 
+                        class="rounded-xl max-h-40 w-auto object-contain" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title">Miner 2049er</h2>
+                    <p>Klon 2d plošinovky miner2049er</p>
+                    <div class="card-actions justify-end">
+                        <button class="btn btn-primary btn-sm" onclick="modal_miner.showModal()">Detail</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Zkopíruj kartu pro další projekty -->
+            <div class="card bg-base-200 shadow-xl overflow-hidden">
+                <figure class="px-10 pt-10">
+                    <img src="./images/fotballogo.png" 
+                        alt="FotbaloveApi" 
+                        class="rounded-xl max-h-40 w-auto object-contain" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title">Fotbal</h2>
+                    <p>Webová aplikace </p>
+                    <div class="card-actions justify-end">
+                        <button class="btn btn-primary btn-sm" onclick="modal_web.showModal()">Detail</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card bg-base-200 shadow-xl overflow-hidden">
+                <!-- Figure nyní funguje jako kontejner, který obrázek nevycentruje silou na celou šířku -->
+                <figure class="px-10 pt-10">
+                    <img src="./images/ws.png" 
+                        alt="webscraper" 
+                        class="rounded-xl max-h-40 w-auto object-contain" />
+                </figure>
+                <div class="card-body ">
+                    <h2 class="card-title">Webscraper</h2>
+                    <p>webscraper</p>
+                    <div class="card-actions justify-end">
+                        <button class="btn btn-primary btn-sm" onclick="modal_webscraper.showModal()">Detail</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal-->
+    <dialog id="modal_miner" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box w-11/12 max-w-5xl"> <!-- Zvětšil jsem box, aby se tam ty fotky vešly -->
+            <h3 class="font-bold text-lg text-primary mb-4">Miner 2049er (2025)</h3>
+            
+            <!-- Kontejner pro obrázky -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <img src="./images/miner2.png" alt="miner" class="rounded-lg w-full h-auto shadow-md" />
+                <img src="./images/miner1.png" alt="miner" class="rounded-lg w-full h-auto shadow-md" />
+            </div>
+
+            <p class="py-4 text-justify">
+                Miner 2049er je 2D plošinovka inspirovaná klasickou hrou, postavená na Java 21 + JavaFX 23 s využitím Maven build systému.
+            </p>
+             
+
+            <div class="modal-action flex justify-between items-center w-full">
+                <!-- GitHub odkaz na začátku -->
+                <a href="https://github.com/kubajzvecera/miner" 
+                target="_blank" 
+                class="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium rounded-full transition-all shadow-md hover:shadow-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+
+                <!-- Formulář s tlačítkem na konci -->
+                <form method="dialog">
+                    <button class="btn">Zavřít</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal_web" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box w-11/12 max-w-5xl"> <!-- Zvětšil jsem box, aby se tam ty fotky vešly -->
+            <h3 class="font-bold text-lg text-primary mb-4">Fotbal (2023)</h3>
+            
+            <!-- Kontejner pro obrázky -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <img src="./images/fotbal.png" alt="fotbal" class="rounded-lg w-full h-auto shadow-md" />
+                <img src="./images/fotbal2.png" alt="fotbal" class="rounded-lg w-full h-auto shadow-md" />
+            </div>
+
+            <p class="py-4 text-justify">
+            Informační systém pro správu fotbalových lig, klubů a hráčů postaven na technologiích php (MVC), HTML, JS, CSS, MySQL
+                
+           
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Zavřít</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal_webscraper" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box w-11/12 max-w-5xl">
+        <h3 class="font-bold text-lg text-primary mb-4">Webscraper (2023)</h3>
+        
+        <!-- Upravený kontejner pro obrázek -->
+        <div class="flex justify-center mb-4">
+            <img src="./images/pup.png" 
+                 alt="pup" 
+                 class="rounded-lg shadow-md max-w-md h-auto object-contain" />
+        </div>
+
+        <p class="py-4 text-justify">
+            Jednoduchý web scraper pro stahování fotbalových statistik, napsaný v TypeScriptu. 
+            Využívá knihovnu Puppeteer s pluginem stealth pro automatizované procházení webu 
+            a jQuery pro manipulaci s DOM.
+        </p>
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn">Zavřít</button>
+            </form>
+        </div>
+    </div>
+    </dialog>
+
+    <!-- 5. SEKCE: KONTAKT -->
+    <div id="kontakt" class="py-20 max-w-lg mx-auto p-5">
+        <h2 class="text-3xl font-bold text-center mb-10">Napiš mi</h2>
+        <form action="-" method="POST" class="space-y-4">
+            <input type="email" name="email" placeholder="Tvůj E-mail" class="input input-bordered w-full" required />
+            <textarea name="message" class="textarea textarea-bordered w-full" placeholder="Zpráva"></textarea>
+            <button type="submit" class="btn btn-accent w-full">Odeslat</button>
+        </form>
+    </div>
+
+</body>
+</html>
